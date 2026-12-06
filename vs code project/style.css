@@ -1,0 +1,115 @@
+body{
+    font-family: 'lato', sans-serif;
+    padding: 0;
+    margin: 0;
+}
+
+nav{
+    background-color: black;
+    color: white;
+    padding: 20px 50px;
+}
+
+.navTop{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.seach{
+    display: flex;
+    align-items: center;
+    background-color: grey;
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+.searchinput{
+    border: none;
+    background-color: transparent;
+}
+
+.searchinput::placeholder{
+    color: lightgray;
+}
+
+.limitedOffer{
+    font-size: 20px;
+    border-bottom: 2px solid red;
+    cursor: pointer;
+}
+
+.navBottom{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menuitem{
+    margin-right: 50px;
+    cursor: pointer;
+    color: lightgray;
+    font-weight: 400;
+}
+
+.slider{
+    background: url(https://media.istockphoto.com/id/1410005276/vector/gradient-white-abstract-design-background.jpg?s=612x612&w=0&k=20&c=bgWTef7Pez389HaM0c0iMnWhT4_70wApJaHQBoLIwMA=)
+}
+
+.sliderTitle{
+  padding-left: 120px; 
+}
+
+.sliderPrice{
+    padding-left: 120px;
+}
+
+.buyButton{
+    padding-left: 120px;
+}
+
+.buyButton {
+  position: absolute;
+  top: 50%;
+  right: 10%;
+  left: auto; /* Stops it from stretching to the left edge */
+  width: max-content; /* Keeps the button sized strictly to the text + padding */
+  padding: 10px 20px;
+  font-size: 30px;
+  font-weight: 900;
+  color: white;
+  border: 1px solid gray;
+  background-color: black;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.sliderWrapper {
+  display: flex;
+  width: 500vw; /* 100vw per slide × 5 slides */
+  transition: all 1.5s ease-in-out;
+}
+
+.sliderItem {
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative; /* Keeps each .buyButton inside its own slide */
+}
+
+.buyButton {
+  position: absolute;
+  top: 65%;
+  right: 10%;
+  left: auto;
+  width: max-content;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.buyButton:hover{
+    background-color: #fff;
+    color: black;
+}
+

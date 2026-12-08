@@ -1,69 +1,348 @@
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&display=swap"
+        rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
-    <title>nitrogen</title>
+
+    <title>NITROGEN</title>
 </head>
+
 <body>
+
+    <!-- =========================
+         NAVIGATION BAR
+    ========================== -->
+
     <nav>
+
         <div class="navTop">
+
             <div class="navItem">
-                <img src="./img/html-5.png" width="70" height="70 alt="">
+                <img src="./img/html-5.png"
+                    width="70"
+                    height="70"
+                    alt="Nitrogen Logo">
             </div>
-            <div class="navItem">
-                <div class="seach">
-                   <input type="text" placeholder="search..." class="searchinput">
-                   <img src="/img/search.png" width="20" height="20" alt="" class="searchicon">
+
+            <div class="navBottom">
+
+                <a href="#CPU">
+                    <h3 class="menuitem">CPU</h3>
+                </a>
+
+                <a href="#GPU">
+                    <h3 class="menuitem">GPU</h3>
+                </a>
+
+                <a href="#RAM">
+                    <h3 class="menuitem">RAM</h3>
+                </a>
+
+                <a href="#MOTHERBOARD">
+                    <h3 class="menuitem">MOTHERBOARD</h3>
+                </a>
+
+                <a href="#PSU">
+                    <h3 class="menuitem">POWERSUPPLY</h3>
+                </a>
+
+            </div>
+
+            <!-- CART LINK -->
+
+            <a href="#" id="cartLink">
+                <span class="Cart">
+                    Cart (<span id="cartCount">0</span>)
+                </span>
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =========================
+         PRODUCT SLIDER
+    ========================== -->
+
+    <div class="slider">
+
+        <!-- PREVIOUS BUTTON -->
+
+        <button class="arrow prev" type="button">
+            &#10094;
+        </button>
+
+
+        <div class="sliderWrapper">
+
+
+            <!-- CPU -->
+
+            <div class="sliderItem">
+
+                <img src="img/CPU.png"
+                    class="productImage"
+                    alt="AMD Ryzen CPU">
+
+                <div class="sliderbg"></div>
+
+                <h1 class="sliderTitle">
+                    AMD Ryzen 9 9950X3D <br>
+                    NO HASSLE JUST <br>
+                    PERFORMANCE
+                </h1>
+
+                <h2 class="sliderPrice" id="CPU">
+                    $165
+                </h2>
+
+                <button class="buyButton"
+                    type="button"
+                    data-name="AMD Ryzen 9 9950X3D"
+                    data-price="165">
+
+                    Add to Cart
+
+                </button>
+
+            </div>
+
+
+            <!-- GPU -->
+
+            <div class="sliderItem">
+
+                <img src="img/gpu.png.png"
+                    class="productImage"
+                    alt="AMD Radeon GPU">
+
+                <div class="sliderbg"></div>
+
+                <h1 class="sliderTitle">
+                    AMD Radeon RX 9070 XT <br>
+                    SILENT PERFORMANCE
+                </h1>
+
+                <h2 class="sliderPrice" id="GPU">
+                    $599
+                </h2>
+
+                <button class="buyButton"
+                    type="button"
+                    data-name="AMD Radeon RX 9070 XT"
+                    data-price="599">
+
+                    Add to Cart
+
+                </button>
+
+            </div>
+
+
+            <!-- RAM -->
+
+            <div class="sliderItem">
+
+                <img src="img/ram.png"
+                    class="productImage"
+                    alt="Corsair RAM">
+
+                <div class="sliderbg"></div>
+
+                <h1 class="sliderTitle">
+                    Corsair Vengeance RGB DDR5-6000 16GB <br>
+                    DUAL STICKS
+                </h1>
+
+                <h2 class="sliderPrice" id="RAM">
+                    $199
+                </h2>
+
+                <button class="buyButton"
+                    type="button"
+                    data-name="Corsair Vengeance RAM"
+                    data-price="199">
+
+                    Add to Cart
+
+                </button>
+
+            </div>
+
+
+            <!-- MOTHERBOARD -->
+
+            <div class="sliderItem">
+
+                <img src="img/hero.png"
+                    class="productImage"
+                    alt="ASUS TUF Motherboard">
+
+                <div class="sliderbg"></div>
+
+                <h1 class="sliderTitle">
+                    ASUS TUF GAMING X870-PLUS WIFI <br>
+                    More power, faster speeds, <br>
+                    zero bottlenecks. <br>
+                    Upgrade your core today.
+                </h1>
+
+                <h2 class="sliderPrice" id="MOTHERBOARD">
+                    $270
+                </h2>
+
+                <button class="buyButton"
+                    type="button"
+                    data-name="ASUS TUF X870 PLUS"
+                    data-price="270">
+
+                    Add to Cart
+
+                </button>
+
+            </div>
+
+
+            <!-- POWER SUPPLY -->
+
+            <div class="sliderItem">
+
+                <img src="img/1753702058316-MSI-MAG-A750GL-PCIE-5.1-ATX-3.1-750-Watt-80-Plus-Gold-Fully-Modular.png"
+                    class="productImage"
+                    alt="MSI Power Supply">
+
+                <div class="sliderbg"></div>
+
+                <h1 class="sliderTitle">
+                    MSI MAG A750GL PCIE5 POWER SUPPLY <br>
+                    Built for Peak Performance. <br>
+                    Engineered for Silence.
+                </h1>
+
+                <h2 class="sliderPrice" id="PSU">
+                    $90
+                </h2>
+
+                <button class="buyButton"
+                    type="button"
+                    data-name="MSI MAG A750GL PSU"
+                    data-price="90">
+
+                    Add to Cart
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- NEXT BUTTON -->
+
+        <button class="arrow next" type="button">
+            &#10095;
+        </button>
+
+
+        <!-- SLIDER DOTS -->
+
+        <div class="sliderDots"></div>
+
+    </div>
+
+
+    <!-- =========================
+         SHOPPING CART WINDOW
+    ========================== -->
+
+    <div id="cartWindow" class="cartWindow">
+
+        <button id="closeCart" type="button">
+            X
+        </button>
+
+        <h2>Your Shopping Cart</h2>
+
+        <!-- PRODUCTS APPEAR HERE -->
+
+        <div id="cartItems"></div>
+
+        <!-- TOTAL PRICE -->
+
+        <h3>
+            Total: $<span id="cartTotal">0</span>
+        </h3>
+
+        <!-- CHECKOUT BUTTON -->
+
+        <button id="buyNow" type="button">
+            BUY NOW
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         FOOTER SECTION
+    ========================== -->
+
+    <footer>
+        <div class="footerContainer">
+            
+            <div class="footerCol">
+                <h3>NITROGEN</h3>
+                <p>Engineered for peak performance, speed, and zero bottlenecks. Build your ultimate rig with top-tier hardware components.</p>
+            </div>
+
+            <div class="footerCol">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#CPU" class="footerLink" data-target="CPU">AMD Ryzen 9 CPU</a></li>
+                    <li><a href="#GPU" class="footerLink" data-target="GPU">AMD Radeon GPU</a></li>
+                    <li><a href="#RAM" class="footerLink" data-target="RAM">Corsair Vengeance RAM</a></li>
+                    <li><a href="#MOTHERBOARD" class="footerLink" data-target="MOTHERBOARD">ASUS TUF Motherboard</a></li>
+                    <li><a href="#PSU" class="footerLink" data-target="PSU">MSI Power Supply</a></li>
+                </ul>
+            </div>
+
+            <div class="footerCol">
+                <h4>Support & Help</h4>
+                <ul>
+                    <li><a href="#">Order Tracking</a></li>
+                    <li><a href="#">Warranty & Returns</a></li>
+                    <li><a href="#">Shipping Information</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footerCol">
+                <h4>Stay Connected</h4>
+                <p>Subscribe for hardware updates, product releases, and exclusive deals.</p>
+                <div class="footerNewsletter">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="button">Join</button>
                 </div>
             </div>
-            <div class="navItem">
-                <span class="limitedOffer">Limited Offer!</span>
-            </div>
+
         </div>
-         <div class="navBottom">
-            <h3 class="menuitem">CPU</h3>
-            <h3 class="menuitem">GPU</h3>
-            <h3 class="menuitem">RAM</h3>
-            <h3 class="menuitem">MOTHERBOARD</h3>
-            <h3 class="menuitem">POWERSUPPLY</h3>
-         </div>
-    </nav>
-    <div class="slider">
-        <div class="sliderWrapper">
-            <div class="sliderItem">
-                <img src="img/CPU.png" width="550" height="550" alt="" class="slider">
-                <div class="sliderbg"></div>
-                <h1 class="sliderTitle"> AMD Ryzen 9 9950X3D </br> NO HASSLE JUST</br> PERFORMANCE</h1>
-                <h2 class="sliderPrice">$165</h2>
-                <button class="buyButton">BUY NOW!</button>
-            </div><div class="sliderItem">
-                <img src="img/gpu.png.png" width="550" height="550" alt="" class="slider">
-                <div class="sliderbg"></div>
-                <h1 class="sliderTitle">the AMD Radeon RX 9070 XT </br> SILENT PERFORMANCE</h1>
-                <h2 class="sliderPrice">$599</h2>
-                <button class="buyButton">BUY NOW!</button>
-            </div><div class="sliderItem">
-                <img src="img/ram.png" width="550" height="550" alt="" class="slider">
-                <div class="sliderbg"></div>
-                <h1 class="sliderTitle">Corsair Vengeance RGB DDR5-6000 16GB <br> DUAL STICKS</h1>
-                <h2 class="sliderPrice">$199</h2>
-                <button class="buyButton">BUY NOW!</button>
-            </div><div class="sliderItem">
-                <img src="img/hero.png" width="550" height="550" alt="" class="slider">
-                <div class="sliderbg"></div>
-                <h1 class="sliderTitle">asus tuf gaming x870-PLUS WIFI <br> More power, faster speeds, <br> zero bottlenecks. <br> Upgrade your core today.</h1>
-                <h2 class="sliderPrice">$270</h2>
-                <button class="buyButton">BUY NOW!</button>
-            </div><div class="sliderItem">
-                <img src="img/1753702058316-MSI-MAG-A750GL-PCIE-5.1-ATX-3.1-750-Watt-80-Plus-Gold-Fully-Modular.png" width="550" height="550" alt="" class="slider">
-                <div class="sliderbg"></div>
-                <h1 class="sliderTitle"> MSI MAG A750GL PCIE5 POWER SUPPLY <br> Built for Peak Performance. <br> Engineered for Silence.</h1>
-                <h2 class="sliderPrice">$90</h2>
-                <button class="buyButton">BUY NOW!</button>
-            </div>
+
+        <div class="footerBottom">
+            <p>&copy; 2026 NITROGEN Hardware. All rights reserved.</p>
         </div>
-    </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="app.js"></script>
+
 </body>
 </html>

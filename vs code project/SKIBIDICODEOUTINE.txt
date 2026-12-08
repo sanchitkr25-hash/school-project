@@ -1,0 +1,135 @@
+Here is the complete, competition-ready blueprint for your **NITROGEN** e-commerce model. Think of this as a mental checklist you can draw on scratch paper in the first two minutes of the competition before touching the keyboard.
+
+---
+
+### Step 1: The "Shared Names" Map (Write This Down First)
+
+If your `id` and `class` names match across all three files, your code will work even if you slightly change the styling or text.
+
+| Feature | HTML Element | CSS Class / ID | JS Variable / Action |
+| --- | --- | --- | --- |
+| **Navbar** | `<nav>` → `.navTop` | `position: fixed; top: 0` | — |
+| **Nav Links** | `.navBottom` → 5 `<a>` tags | `.menuitem` | `.navBottom a` jumps to slide |
+| **Cart Counter** | `<a id="cartLink">` | `.Cart` | `#cartCount` updates number |
+| **Slider Track** | `.slider` → `.sliderWrapper` | `display: flex; width: 500vw` | `translateX(-${currentIndex * 100}vw)` |
+| **Product Slide** | 5× `<div class="sliderItem">` | `width: 100vw; position: relative` | `slides` list (`0` to `4`) |
+| **Slide Parts** | `<img>`, `<div>`, `<h1>`, `<h2>`, `<button>` | `.productImage`, `.sliderbg`, `.sliderTitle`, `.sliderPrice`, `.buyButton` | `dataset.name`, `dataset.price` |
+| **Arrows & Dots** | 2 `<button>`, `<div class="sliderDots">` | `.arrow` (`.prev`, `.next`), `.dot` (`.active`) | `nextSlide()`, `previousSlide()` |
+| **Cart Popup** | `<div id="cartWindow">` | `.cartWindow` + `.show` | `classList.toggle("show")` |
+| **Cart Inside** | `<button id="closeCart">`, `<div id="cartItems">`, `<span id="cartTotal">`, `<button id="buyNow">` | `.cartItem`, `.removeBtn` | `cart` array → `updateCart()` |
+
+---
+
+### Step 2: Building `index.html` (5 Blocks)
+
+Build the HTML from top to bottom in five quick blocks:
+
+1. **Head Block:** Standard HTML5 setup + Google Font (`Lato`) + `<link rel="stylesheet" href="style.css">` + `<title>NITROGEN</title>`.
+2. **Nav Block:** `<nav>` with `<div class="navTop">` containing:
+* Left: Logo `<img>` inside `.navItem`.
+* Center: `.navBottom` with 5 `<a href="#ID"><h3 class="menuitem">NAME</h3></a>` links (`#CPU`, `#GPU`, `#RAM`, `#MOTHERBOARD`, `#PSU`).
+* Right: `<a href="#" id="cartLink"><span class="Cart">Cart (<span id="cartCount">0</span>)</span></a>`.
+
+
+3. **Slider Block:** `<div class="slider">` containing:
+* Left arrow: `<button class="arrow prev" type="button">&#10094;</button>`
+* Track: `<div class="sliderWrapper">` holding **one** `.sliderItem` card (write it cleanly once, then copy-paste 4 times):
+* `<img class="productImage">`
+* `<div class="sliderbg"></div>`
+* `<h1 class="sliderTitle">`
+* `<h2 class="sliderPrice" id="CPU">` *(match the 5 nav `href` IDs)*
+* `<button class="buyButton" type="button" data-name="..." data-price="...">Add to Cart</button>`
+
+
+* Right arrow: `<button class="arrow next" type="button">&#10095;</button>`
+* Dots placeholder: `<div class="sliderDots"></div>`
+
+
+4. **Cart Modal Block:** `<div id="cartWindow" class="cartWindow">` containing `#closeCart` (`X`), `<h2>`, empty `<div id="cartItems"></div>`, `<h3>Total: $<span id="cartTotal">0</span></h3>`, and `<button id="buyNow">BUY NOW</button>`.
+5. **Script Hook:** `<script src="app.js"></script>` right before `</body>`.
+
+---
+
+### Step 3: Building `style.css` (5 Visual Rules)
+
+You don't need to memorize pixel-perfect numbers—just remember the **layout mechanics** that make the page function:
+
+1. **Reset & Body:**
+* `* { box-sizing: border-box; }` *(remember `*`, not `-`)*
+* `body { font-family: 'Lato', sans-serif; margin: 0; padding: 0; overflow-x: hidden; }`
+
+
+2. **Fixed Navbar:**
+* `nav` gets `position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: black; color: white;`
+* `.navTop` and `.navBottom` use `display: flex; align-items: center; justify-content: space-between;` (and `center` for `.navBottom`).
+
+
+3. **Horizontal Slider Track:**
+* `.slider` gets `margin-top: 88px; position: relative; overflow: hidden;`
+* `.sliderWrapper` gets `display: flex; width: 500vw; transition: transform 0.7s ease-in-out;`
+* `.sliderItem` gets `width: 100vw; height: 650px; flex-shrink: 0; position: relative;`
+
+
+4. **Card Layering (`z-index` stack inside `.sliderItem`):**
+* Everything inside `.sliderItem` uses `position: absolute`.
+* **Centering formula** for `.sliderbg` (`z-index: 0`, `border-radius: 50%`) and `.productImage` (`z-index: 1`, `object-fit: contain`):
+`left: 50%; top: 50%; transform: translate(-50%, -50%);`
+* Text (`.sliderTitle`, `.sliderPrice`) sits on the left (`left: 6%`, `z-index: 3`); `.buyButton` sits on the bottom-right (`top: 65%; right: 8%`, `z-index: 5`); `.arrow` and `.sliderDots` sit on `z-index: 10`.
+* `.dot.active` turns `background-color: red; transform: scale(1.3);`.
+
+
+5. **Cart Popup Toggle:**
+* `.cartWindow` gets `display: none; position: fixed; top: 100px; right: 20px; width: 350px; background: white; z-index: 2000;`
+* `.cartWindow.show` gets `display: block;`.
+
+
+
+---
+
+### Step 4: Building `app.js` (Build & Test in 2 Halves)
+
+During the competition, code **Half A** and test it in the browser before writing **Half B**.
+
+#### Half A: The Slider Engine
+
+1. **Variables:** Grab `.sliderWrapper`, `.sliderItem` (`slides`), `.next`, `.prev`, `.sliderDots`, and set `let currentIndex = 0;`.
+2. **Create Dots:** Loop `slides.forEach((slide, index) => ...)`: create a `<span>`, add class `"dot"`, add click listener (`currentIndex = index; updateSlider(); restartAutoSlide();`), append to `dotsContainer`. Then select `const dots = document.querySelectorAll(".dot");`.
+3. **Move Function (`updateSlider`):**
+* `wrapper.style.transform = \`translateX(-${currentIndex * 100}vw)`;`
+* `dots.forEach((dot, index) => dot.classList.toggle("active", index === currentIndex));`
+
+
+4. **Next / Prev / Auto:**
+* `nextSlide()`: `currentIndex++` (if `>= slides.length`, reset to `0`), call `updateSlider()`.
+* `previousSlide()`: `currentIndex--` (if `< 0`, set to `slides.length - 1`), call `updateSlider()`.
+* `startAutoSlide()`: `autoSlide = setInterval(nextSlide, 5000);` and `restartAutoSlide()` clears and restarts it.
+* Wire `.next`, `.prev`, and `.navBottom a` (find slide via `document.getElementById(targetId).closest(".sliderItem")` and `Array.from(slides).indexOf(slide)`).
+
+
+
+#### Half B: The Cart & Checkout Engine
+
+1. **State & Toggles:** `let cart = [];` + grab `#cartLink`, `#cartWindow`, `#closeCart`, `#cartItems`, `#cartTotal`, `#cartCount`. Toggle `.show` on `#cartWindow`.
+2. **Add to Cart:** Loop `.buyButton` → on click, read `this.dataset.name` and `Number(this.dataset.price)` → `cart.find()` to either `existing.quantity++` or `cart.push({ name, price, quantity: 1 })` → call `updateCart()`.
+3. **Redraw Cart (`updateCart`):**
+* Clear `cartItems.innerHTML = ""`, set `total = 0` and `count = 0`.
+* Loop `cart.forEach((item, index) => ...)`: calculate `itemTotal = item.price * item.quantity`, add to `total` and `count`, build `.cartItem` div with name, price × qty, subtotal, and `.removeBtn` (`cart.splice(index, 1); updateCart();`), append to `cartItems`.
+* Set `cartTotal.textContent = total.toFixed(2)` and `cartCount.textContent = count`.
+
+
+4. **Buy Now (`#buyNow`):**
+* Guard 1: `if (cart.length === 0)` → alert & `return`.
+* Guard 2: `let address = prompt(...)` → if `null` or `address.trim() === ""` → alert & `return`.
+* Finish: calculate total with `cart.reduce(...)`, show receipt `alert(...)`, reset `cart = []`, call `updateCart()`, and remove `.show` from `cartWindow`.
+
+
+
+---
+
+### Competition Execution Order (30-Minute Game Plan)
+
+1. **Minutes 0–2:** Sketch the **Shared Names Map** on scrap paper.
+2. **Minutes 2–10:** Write `index.html` and verify all images and text appear in the browser.
+3. **Minutes 10–20:** Write `style.css` and verify the navbar, slide layout, and cart popup look right.
+4. **Minutes 20–25:** Write **Half A** of `app.js` (Slider) and test arrows, dots, and top links.
+5. **Minutes 25–30:** Write **Half B** of `app.js` (Cart & Checkout) and test adding, removing, and buying items.
